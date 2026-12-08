@@ -1,101 +1,83 @@
 # ForgeFlow
 
-<p align="center"><strong>From a local change to a verified server revision.</strong></p>
-<p align="center"><a href="#see-the-workflow">Product tour</a> · <a href="#key-capabilities">Features</a> · <a href="#get-started">Get started</a> · <a href="#deployment-model">Deployment model</a></p>
+**A Windows release workspace for Git, Gitea and self-hosted Docker.** Review local
+changes, see which repositories need action, and confirm the exact revision running
+on a server from one desktop application.
 
-ForgeFlow is a Windows desktop application for teams that use Git, Gitea and self-hosted Docker or Unraid servers. It brings local changes, remote commits and the exact revision running on a server into one workspace, then guides review, commit, push, deployment and verification.
+[Windows downloads](https://github.com/Jens-ITWorx/ForgeFlow/releases/tag/v0.10.16) ·
+[Browser demo](#try-the-browser-demo) · [Setup guide](docs/SETUP_GUIDE.md)
 
-> **Public-source edition:** This repository contains reviewed source files from a private canonical repository. Stable Windows releases are built from this curated source and carry an Ed25519-signed publisher manifest. `PUBLIC_SOURCE_MANIFEST.json` identifies the exact source revision and file hashes; private Git history is not included.
+## Product tour
 
-**Downloads:** Get current Windows releases from [ForgeFlow-Public](https://gitea.itworx.tech/Jens/ForgeFlow-Public/releases/latest). The [legacy release page](https://gitea.itworx.tech/Jens/ForgeFlow/releases/latest) stays available while older installations move to the new update endpoint.
+![ForgeFlow release overview with fictional repositories and an action queue](docs/screenshots/overview.png)
 
-## See the workflow
-
-![ForgeFlow release overview using demo repositories](docs/screenshots/overview.png)
-
-| Review local work | Reconcile deployments |
+| Review and stage a change | Inspect deployed revisions |
 | --- | --- |
-| ![Repository workspace and selective staging](docs/screenshots/repository-workspace.png) | ![Server inventory and deployment links](docs/screenshots/deployments.png) |
+| [![Repository workspace showing selected files and a Git diff](docs/screenshots/repository-workspace.png)](docs/screenshots/repository-workspace.png) | [![Deployment workspace showing workload links and environment health](docs/screenshots/deployments.png)](docs/screenshots/deployments.png) |
 
-*The captures use example repositories and demo state; they are not a live infrastructure dashboard.*
+[See the Git Validator](docs/screenshots/git-validator.png) for an example of a
+branch-protection recommendation. ForgeFlow records those policy findings separately
+from commit parity and runtime health.
 
-### Inspect repository policy
+Screenshots were captured in ForgeFlow 0.10.16's browser demo with fictional
+repositories, Git changes and server inventory.
 
-![Git Validator with demo policy findings](docs/screenshots/git-validator.png)
+## Try the browser demo
 
-*The demo Git Validator separates findings and recommendations from deployment revision evidence. A policy score is not a runtime health check.*
-
-## Key capabilities
-
-| Area | What ForgeFlow helps you do |
-| --- | --- |
-| Action queue | See which repositories need review, a push, deployment or health attention. |
-| Git review | Inspect diffs, stage files or hunks, commit, push and recover from common sync problems. |
-| Gitea awareness | Compare local and remote revisions, review branch protection and open a pull request. |
-| Server inventory | Discover Docker, Compose and DockerMan workloads and link them only when repository evidence matches. |
-| Exact-commit deployment | Dispatch a reviewed revision and compare the full local, Gitea and live commit SHAs. |
-| Git Validator | Inspect repository identity, protection, documentation, secret hygiene and oversized files. |
-| Diagnostics | Keep configuration local and redact sensitive values in support exports. |
-
-ForgeFlow distinguishes a matching commit from a healthy deployment. It keeps incomplete evidence visible instead of claiming that a server is current when its live SHA is unknown.
-
-## Get started
-
-### Install the Windows app
-
-1. Download an installer or portable executable from the [published release page](https://gitea.itworx.tech/Jens/ForgeFlow-Public/releases/latest).
-2. Launch ForgeFlow and complete the setup wizard.
-3. Add your Gitea URL, a token with the required repository permissions, and the local folders to scan.
-4. Optionally add a Docker or Unraid host, then use **Scan servers** to review detected workloads.
-
-The packaged updater checks a release against the exact published release commit, its SHA-256 checksum and the embedded Ed25519 publisher key. Existing installations receive the 0.10.16 bridge release from the legacy endpoint; after installation, the default update endpoint changes to ForgeFlow-Public.
-
-### Explore with example data
-
-Requirements: Node.js 22, npm and Git.
+Install Node.js 22 or newer and npm, then run these commands from the repository.
 
 ```powershell
 npm ci
 npm run demo
 ```
 
-Open <http://127.0.0.1:41737>. The browser demo uses example repositories and server state; it does not mutate your Git checkouts or deploy a workload. To run the full desktop application from source, use `npm start` after `npm ci`.
+Open `http://127.0.0.1:41737`. Select a repository with local changes to review a
+file diff, then switch to **Deployments** to explore workload links. The demo
+requires no Gitea token or server.
 
-## Deployment model
+## Install the Windows app
 
-```mermaid
-flowchart LR
-    Desktop[ForgeFlow desktop] --> Git[Local Git worktree]
-    Desktop --> Gitea[Gitea repository and Actions]
-    Gitea --> Runner[Approved deployment workflow]
-    Runner --> Server[Docker or Unraid host]
-    Server --> Evidence[Live revision and health evidence]
-    Evidence --> Desktop
-```
+Choose **Setup** or **Portable** on the
+[ForgeFlow release on GitHub](https://github.com/Jens-ITWorx/ForgeFlow/releases/tag/v0.10.16).
+The release includes SHA-256 checksums, an Ed25519 publisher manifest and a
+CycloneDX software bill of materials. The desktop updater verifies the publisher
+manifest against the release commit and the pinned public key. Windows may show an
+unknown publisher for these executables.
 
-For server-pull deployments, the host fetches the **exact approved commit** with a repository-scoped read-only deploy key and a pinned SSH host key. ForgeFlow validates Compose configuration and checks post-deployment health. A direct copy remains an explicit fallback, never an implicit replacement for the verified pull path.
+The setup wizard asks for your Gitea URL, a token with the repository permissions
+you need, and the local directories to scan. Adding a Docker or Unraid host is
+optional. Existing installations using the older update endpoint receive the
+0.10.16 bridge from that endpoint and use the newer endpoint after updating.
+See [Updating ForgeFlow](docs/UPDATING.md) for the update paths.
 
-Start with the [setup guide](docs/SETUP_GUIDE.md), [deployment setup](docs/DEPLOYMENT_SETUP.md), [SSH and Unraid deployment](docs/SSH_UNRAID_DEPLOYMENT.md), and [migration example](docs/DEPLOYMENT_MIGRATION_EXAMPLE.md). Keep runtime data and credentials outside Git. The [diagnostics guide](docs/DIAGNOSTICS.md) explains safe support bundles.
+## What ForgeFlow tracks
 
-## Your first repository session
+| Workspace | What to look for |
+| --- | --- |
+| Release overview | Repositories with uncommitted changes, unpushed commits, deployable revisions or unhealthy environments. |
+| Repository | File and hunk diffs, local and remote branch state, pull requests and Git Validator findings. |
+| Deployments | Docker and Compose inventory, confirmed repository links, the live commit and current runtime health. |
+| Diagnostics | Configuration and activity details with credentials redacted from support exports. |
 
-1. Configure the Gitea account and select a local checkout you are authorized to manage.
-2. Review the branch, working-tree changes and remote state before staging a commit.
-3. Inspect the proposed diff, commit deliberately and verify the push result.
-4. Configure a deployment target only when you need deployment; review its exact revision and confirmation before starting it.
-
-Repository state, CI validation, deployment acceptance and runtime verification are separate evidence. A completed push is not proof that the application is running the same revision.
+A server-pull deployment fetches the exact approved commit using a repository-scoped
+read-only deploy key and a pinned SSH host key. ForgeFlow validates Compose
+configuration before deployment and checks health afterward. A direct copy is an
+explicit fallback. Follow the [deployment setup](docs/DEPLOYMENT_SETUP.md) and
+[SSH and Unraid guide](docs/SSH_UNRAID_DEPLOYMENT.md) before configuring a server.
 
 ## Develop and verify
 
 ```powershell
 npm ci
-npm run check
-npm run acceptance
+npm run lint
+npm test
+npm run test:browser
 ```
 
-`npm run check` performs source verification, linting and tests. Browser acceptance and Windows packaging are separate release gates. `src/main/` contains desktop services and IPC, `src/renderer/` contains the UI, `src/shared/` holds shared policies, `scripts/` contains validation and release tooling, and `tests/` covers core behavior.
+For a packaged Windows build, download the release's public verification key and save it as `build/update-signing-public.pem`. Use `npm start` for the desktop application. The Electron main process is in
+`src/main/`, the interface is in `src/renderer/`, and shared policy logic is in
+`src/shared/`. See the [diagnostics guide](docs/DIAGNOSTICS.md) for support bundles
+and [CONTRIBUTING.md](CONTRIBUTING.md) for project conventions.
 
-The private canonical repository publishes a reviewed, content-only snapshot to `ForgeFlow-Public`. Its manifest records the source revision; private Git history and operational evidence are excluded. A version change in the curated public repository starts the Windows quality, build, signing and release workflow. Source-only changes do not publish a new binary version.
-
-ForgeFlow is available under the [MIT License](LICENSE). Report security issues through [SECURITY.md](SECURITY.md).
+ForgeFlow is available under the [MIT License](LICENSE).
+Report vulnerabilities through [SECURITY.md](SECURITY.md).
