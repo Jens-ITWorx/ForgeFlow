@@ -11,9 +11,19 @@ on a server from one desktop application.
 
 ![ForgeFlow release overview with fictional repositories and an action queue](docs/screenshots/overview.png)
 
-| Review and stage a change | Inspect deployed revisions |
-| --- | --- |
-| [![Repository workspace showing selected files and a Git diff](docs/screenshots/repository-workspace.png)](docs/screenshots/repository-workspace.png) | [![Deployment workspace showing workload links and environment health](docs/screenshots/deployments.png)](docs/screenshots/deployments.png) |
+<details>
+<summary>Review and stage a change</summary>
+
+[![Repository workspace showing selected files and a Git diff](docs/screenshots/repository-workspace.png)](docs/screenshots/repository-workspace.png)
+
+</details>
+
+<details>
+<summary>Inspect deployed revisions</summary>
+
+[![Deployment workspace showing workload links and environment health](docs/screenshots/deployments.png)](docs/screenshots/deployments.png)
+
+</details>
 
 [See the Git Validator](docs/screenshots/git-validator.png) for an example of a
 branch-protection recommendation. ForgeFlow records those policy findings separately
