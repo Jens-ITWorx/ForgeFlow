@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>ForgeFlow</title>
+  <link rel="icon" type="image/png" href="./assets/itworx-mark.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="boot-screen">
+      <img class="boot-brand-logo" src="./assets/itworx-mark.png" alt="ITWorx.tech"/>
+      <strong>Starting ForgeFlow</strong>
+      <span>Checking Git and local configuration…</span>
+    </div>
+  </div>
+  <div id="toast-root" class="toast-root" aria-live="assertive"></div>
+  <script defer src="mock-repository-bridge.js"></script>
+  <script defer src="mock-deployment-bridge.js"></script>
+  <script defer src="mock-bridge.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="diff-view.js"></script>
+  <script defer src="views.js"></script>
+  <script defer src="dialogs.js"></script>
+  <script defer src="operations.js"></script>
+  <script defer src="actions/shell.js"></script>
+  <script defer src="actions/inventory.js"></script>
+  <script defer src="actions/deployment-profile.js"></script>
+  <script defer src="actions/deployment-operation.js"></script>
+  <script defer src="actions/setup-and-settings.js"></script>
+  <script defer src="actions/recovery.js"></script>
+  <script defer src="actions/command.js"></script>
+  <script defer src="events.js"></script>
+</body>
+</html>

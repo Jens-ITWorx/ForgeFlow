@@ -1,0 +1,15 @@
+{
+  "repository": "jens/example-app",
+  "environment": "production",
+  "request_id": "appr-3a6ed71cd52d",
+  "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+  "previous_sha": "89abcdef0123456789abcdef0123456789abcdef",
+  "requested_sha": "0123456789abcdef0123456789abcdef01234567",
+  "approval_id": "appr-3a6ed71cd52d",
+  "approval_fingerprint": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "evidence_verified": true,
+  "evidence_issued_at": "1787778000",
+  "deployed_at": "2026-08-26T21:00:00Z",
+  "health": "healthy",
+  "last_exit_code": 0
+}
