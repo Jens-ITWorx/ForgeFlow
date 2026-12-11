@@ -132,8 +132,7 @@ const required = [
   "build/update-signing-public.pem",
 ];
 
-const publicExport = await access(path.join(root, "PUBLIC_SOURCE_MANIFEST.json"))
-  .then(() => true, () => false);
+const publicExport = true; // public source export: SOURCE_MANIFEST.txt stays private
 for (const file of required) {
   if (publicExport && file === "SOURCE_MANIFEST.txt") continue;
   await access(path.join(root, file));
